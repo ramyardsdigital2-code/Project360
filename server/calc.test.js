@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),c=require('./calc');
+assert.equal(c.completion(1,2),50);assert.equal(c.risk(5,5).level,'Critical');assert.equal(c.cocomo({kloc:1,mode:'organic',monthlyCost:100}).cost,240);assert.equal(c.pert({o:1,m:2,p:3}).expectedTime,2);assert.deepEqual(c.cpm([{id:'A',duration:3},{id:'B',duration:2,deps:['A']}]).criticalPath,['A','B']);assert.throws(()=>c.cpm([{id:'A',duration:1,deps:['A']}]));console.log('Calculator tests passed');
